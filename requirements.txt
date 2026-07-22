@@ -3,3 +3,4 @@ pytest
 requests
 google-generativeai
 streamlit
+beautifulsoup4

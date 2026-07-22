@@ -134,12 +134,13 @@ class DartClient:
             raise ValueError("추출된 XML 원본 데이터가 비어있습니다.")
             
         try:
-            root = ET.fromstring(xml_data)
-            # Simple text extraction for LLM parsing
-            texts = []
-            for elem in root.iter():
-                if elem.text and elem.text.strip():
-                    texts.append(elem.text.strip())
-            return " ".join(texts)[:30000]
-        except ET.ParseError as e:
-            raise ValueError(f"XML 파싱 실패: {e} (데이터 길이: {len(xml_data)} bytes)")
+            import warnings
+            from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
+            warnings.filterwarnings('ignore', category=XMLParsedAsHTMLWarning)
+            
+            # DART XML은 표준 규격을 벗어난 태그나 깨진 태그가 많으므로 html.parser로 유연하게 파싱합니다.
+            soup = BeautifulSoup(xml_data, 'html.parser')
+            text = soup.get_text(separator=' ', strip=True)
+            return text[:30000]
+        except Exception as e:
+            raise ValueError(f"문서 파싱 실패: {e} (데이터 길이: {len(xml_data)} bytes)")
