@@ -64,15 +64,56 @@ if st.button("분석 시작", type="primary"):
                     
                     df_clean = df[list(cols_to_keep.keys())].rename(columns=cols_to_keep)
                     
-                    # 금액 데이터를 '억원' 단위로 변환
+                    # 1억 단위 수치 변환 (계산을 위해 float 형태로 유지)
                     for col in ['당기금액', '전기금액']:
                         if col in df_clean.columns:
-                            # 쉼표 제거 후 숫자로 변환
-                            df_clean[col] = pd.to_numeric(df_clean[col].str.replace(',', ''), errors='coerce')
-                            # 1억 단위로 나누고 포맷팅
-                            df_clean[col] = (df_clean[col] / 100000000).apply(lambda x: f"{x:,.0f} 억원" if pd.notnull(x) else "-")
+                            df_clean[col] = pd.to_numeric(df_clean[col].str.replace(',', ''), errors='coerce') / 100000000
+                    
+                    st.markdown("### 💡 핵심 재무 요약")
+                    key_metrics = ['자산총계', '자본총계', '부채총계', '매출액', '영업이익', '당기순이익']
+                    metrics_found = []
+                    
+                    for m in key_metrics:
+                        # 계정과목 문자열에 해당 키워드가 포함되어 있으면 추출
+                        row = df_clean[df_clean['계정과목'].str.contains(m, na=False)]
+                        if not row.empty:
+                            metrics_found.append((m, row.iloc[0]))
                             
-                    st.dataframe(df_clean)
+                    chart_data = []
+                    if metrics_found:
+                        # 3열 단위로 메트릭 위젯 배치
+                        cols = st.columns(3)
+                        for i, (m, row) in enumerate(metrics_found):
+                            th = row['당기금액']
+                            fr = row['전기금액']
+                            th_val = th if pd.notnull(th) else 0
+                            fr_val = fr if pd.notnull(fr) else 0
+                            delta = th_val - fr_val
+                            
+                            with cols[i % 3]:
+                                st.metric(
+                                    label=m,
+                                    value=f"{th_val:,.0f} 억원" if pd.notnull(th) else "-",
+                                    delta=f"{delta:,.0f} 억원" if pd.notnull(th) and pd.notnull(fr) else None
+                                )
+                            chart_data.append({"계정과목": m, "당기": th_val, "전기": fr_val})
+                            
+                    st.markdown("---")
+                    
+                    if chart_data:
+                        st.markdown("### 📈 당기 vs 전기 비교 차트")
+                        chart_df = pd.DataFrame(chart_data).set_index("계정과목")
+                        st.bar_chart(chart_df, use_container_width=True)
+                        st.markdown("---")
+
+                    st.markdown("### 📋 전체 재무제표 내역")
+                    # 표로 출력할 때는 문자열 포맷팅을 적용
+                    df_display = df_clean.copy()
+                    for col in ['당기금액', '전기금액']:
+                        if col in df_display.columns:
+                            df_display[col] = df_display[col].apply(lambda x: f"{x:,.0f} 억원" if pd.notnull(x) else "-")
+                            
+                    st.dataframe(df_display, use_container_width=True)
                 else:
                     st.warning("재무상태표/손익계산서 데이터를 가져오지 못했습니다.")
         except Exception as e:
