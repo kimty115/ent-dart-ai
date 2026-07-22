@@ -15,8 +15,8 @@
 - [x] **Implement:** `DartClient.get_document_text()` 구현.
 
 ## Phase 3: AI Information Extraction (`llm_analyzer.py`)
-- [ ] **Test:** `LLMAnalyzer.analyze_notes()` 테스트 작성. Google Gemini API 호출을 모킹하여, 주석 텍스트가 주어졌을 때 프롬프트를 통해 예상된 형식(무형자산, 손상차손 등)의 분석 결과가 반환되는지 확인.
-- [ ] **Implement:** `LLMAnalyzer` 구조 및 엔터사 맞춤형 시스템 프롬프트 체이닝 구현.
+- [x] **Test:** `LLMAnalyzer.analyze_notes()` 테스트 작성. Google Gemini API 호출을 모킹하여, 주석 텍스트가 주어졌을 때 프롬프트를 통해 예상된 형식(무형자산, 손상차손 등)의 분석 결과가 반환되는지 확인.
+- [x] **Implement:** `LLMAnalyzer` 구조 및 엔터사 맞춤형 시스템 프롬프트 체이닝 구현.
 
 ## Phase 4: User Interface Integration (`app.py`)
 - [ ] **Test:** `app.py`에서 활용할 통합 헬퍼 함수(Facade 패턴 등) 테스트 작성.
