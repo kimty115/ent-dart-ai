@@ -12,9 +12,12 @@ class FinancialAnalysisFacade:
 
         financials = self.dart_client.get_financial_statements(corp_code, bsns_year, reprt_code)
         
-        # In a fully integrated app, rcept_no would be looked up dynamically.
-        rcept_no = "dummy_rcept_no" 
-        notes_text = self.dart_client.get_document_text(rcept_no)
+        # 11011 = 사업보고서, DART 공시검색 API에서는 pblntf_detail_ty="A001"로 매핑됩니다.
+        rcept_no = self.dart_client.search_report(corp_code, bsns_year, "A001")
+        
+        notes_text = None
+        if rcept_no:
+            notes_text = self.dart_client.get_document_text(rcept_no)
         
         analysis = None
         if notes_text:

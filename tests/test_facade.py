@@ -9,6 +9,7 @@ def test_analyze_company():
     
     mock_dart.get_corp_code.return_value = "01447264"
     mock_dart.get_financial_statements.return_value = [{"account_nm": "유동자산", "thstrm_amount": "1000000"}]
+    mock_dart.search_report.return_value = "dummy_rcept_no"
     mock_dart.get_document_text.return_value = "당사의 전속계약권은 무형자산입니다."
     mock_llm.analyze_notes.return_value = "AI 분석 요약결과"
     
