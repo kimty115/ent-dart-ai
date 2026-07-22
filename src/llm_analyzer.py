@@ -8,7 +8,7 @@ class LLMAnalyzer:
     def _generate_content(self, prompt: str) -> str:
         """Internal method to call Gemini API, useful for mocking."""
         response = self.client.models.generate_content(
-            model='gemini-2.5-flash',
+            model='gemini-2.0-flash',
             contents=prompt
         )
         return response.text
