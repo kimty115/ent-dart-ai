@@ -38,7 +38,7 @@ if st.button("분석 시작", type="primary"):
             result = facade.analyze_company(corp_name, bsns_year, reprt_code="11011")
             
             if not result:
-                st.error("기업 정보를 찾을 수 없거나 데이터 수집에 실패했습니다.")
+                st.error("기업 고유번호를 찾을 수 없습니다. 회사명을 정확히 입력해주세요.")
             else:
                 st.success(f"분석이 완료되었습니다. (고유번호: {result['corp_code']})")
                 
@@ -48,7 +48,7 @@ if st.button("분석 시작", type="primary"):
                 if result['analysis']:
                     st.info(result['analysis'])
                 else:
-                    st.warning("주석 데이터를 가져오지 못했거나 분석 결과가 없습니다.")
+                    st.info("해당 연도의 사업보고서 원문 데이터가 존재하지 않아 주석 분석 결과가 없습니다.")
                     
                 st.subheader("📊 주요 정량 재무 지표")
                 if result['financials']:
@@ -115,6 +115,6 @@ if st.button("분석 시작", type="primary"):
                             
                     st.dataframe(df_display, use_container_width=True)
                 else:
-                    st.warning("재무상태표/손익계산서 데이터를 가져오지 못했습니다.")
+                    st.info("해당 기업의 단일재무제표 데이터가 존재하지 않습니다. (연결재무제표만 공시하는 지주회사일 수 있습니다.)")
         except Exception as e:
             st.error(f"오류가 발생했습니다: {e}")
