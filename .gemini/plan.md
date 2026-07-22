@@ -19,8 +19,8 @@
 - [x] **Implement:** `LLMAnalyzer` 구조 및 엔터사 맞춤형 시스템 프롬프트 체이닝 구현.
 
 ## Phase 4: User Interface Integration (`app.py`)
-- [ ] **Test:** `app.py`에서 활용할 통합 헬퍼 함수(Facade 패턴 등) 테스트 작성.
-- [ ] **Implement:** Streamlit 기반의 `app.py` UI 작성 및 Phase 2, 3의 모듈 연동. (UI 자체는 주로 수동/E2E로 검증하되, 내부 로직은 모듈화하여 검증된 상태 유지)
+- [x] **Test:** `app.py`에서 활용할 통합 헬퍼 함수(Facade 패턴 등) 테스트 작성.
+- [x] **Implement:** Streamlit 기반의 `app.py` UI 작성 및 Phase 2, 3의 모듈 연동. (UI 자체는 주로 수동/E2E로 검증하되, 내부 로직은 모듈화하여 검증된 상태 유지)
 
 ---
 *참고: 작업을 시작할 때 "go"라고 입력받으면, 위 체크리스트에서 가장 첫 번째로 완료되지 않은(Unmarked) 테스트를 먼저 작성합니다.*
