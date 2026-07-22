@@ -1,5 +1,7 @@
 import streamlit as st
 import pandas as pd
+from src.dart_client import DartClient
+from src.llm_analyzer import LLMAnalyzer
 from src.facade import FinancialAnalysisFacade
 from src.config import load_config, get_dart_api_key, get_gemini_api_key
 
@@ -69,7 +71,9 @@ def main():
         st.error(f"설정 오류: {e}")
         return
 
-    facade = FinancialAnalysisFacade(dart_api_key=dart_key, gemini_api_key=gemini_key)
+    dart_client = DartClient(api_key=dart_key)
+    llm_analyzer = LLMAnalyzer(api_key=gemini_key)
+    facade = FinancialAnalysisFacade(dart_client=dart_client, llm_analyzer=llm_analyzer)
 
     # 사이드바로 컨트롤 이동
     with st.sidebar:
