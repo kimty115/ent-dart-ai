@@ -7,12 +7,12 @@
 - [x] **Implement:** `config.py` 작성 (python-dotenv 사용).
 
 ## Phase 2: DART API Client (`dart_client.py`)
-- [ ] **Test:** `DartClient.get_corp_code()` 테스트 작성. DART API의 고유번호 ZIP 응답을 모킹(Mock)하여 타겟 엔터사의 고유번호를 잘 파싱하는지 확인.
-- [ ] **Implement:** `DartClient.get_corp_code()` 구현.
-- [ ] **Test:** `DartClient.get_financial_statements()` 테스트 작성. 특정 기업의 재무제표 API 응답을 모킹하여 필요한 정량 데이터가 잘 추출되는지 확인.
-- [ ] **Implement:** `DartClient.get_financial_statements()` 구현.
-- [ ] **Test:** `DartClient.get_document_text()` 테스트 작성. 공시 원문(주석 등 비정형 텍스트)을 파싱하는 로직 테스트.
-- [ ] **Implement:** `DartClient.get_document_text()` 구현.
+- [x] **Test:** `DartClient.get_corp_code()` 테스트 작성. DART API의 고유번호 ZIP 응답을 모킹(Mock)하여 타겟 엔터사의 고유번호를 잘 파싱하는지 확인.
+- [x] **Implement:** `DartClient.get_corp_code()` 구현.
+- [x] **Test:** `DartClient.get_financial_statements()` 테스트 작성. 특정 기업의 재무제표 API 응답을 모킹하여 필요한 정량 데이터가 잘 추출되는지 확인.
+- [x] **Implement:** `DartClient.get_financial_statements()` 구현.
+- [x] **Test:** `DartClient.get_document_text()` 테스트 작성. 공시 원문(주석 등 비정형 텍스트)을 파싱하는 로직 테스트.
+- [x] **Implement:** `DartClient.get_document_text()` 구현.
 
 ## Phase 3: AI Information Extraction (`llm_analyzer.py`)
 - [ ] **Test:** `LLMAnalyzer.analyze_notes()` 테스트 작성. Google Gemini API 호출을 모킹하여, 주석 텍스트가 주어졌을 때 프롬프트를 통해 예상된 형식(무형자산, 손상차손 등)의 분석 결과가 반환되는지 확인.
